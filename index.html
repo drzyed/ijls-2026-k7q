@@ -30,7 +30,10 @@ header.top h1{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.2;margin:0 0 10
 .notice span.t{display:inline-block;vertical-align:middle}
 .notice .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b3202a;flex:none;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){.notice .dot{animation:none}}
+@keyframes noticeblink{0%{background:#f6e3b4;color:#4d0911}50%{background:#7a1420;color:#fbe7b0}100%{background:#f6e3b4;color:#4d0911}}
+.notice{animation:noticeblink 1.4s steps(1,end) infinite}
+.notice .dot{background:currentColor}
+@media (prefers-reduced-motion:reduce){.notice{animation:none}.notice .dot{animation:none}}
 html[lang="ar"] .notice{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:16px}
 .artitle{margin:2px 0 0;font:700 1.35rem 'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;color:#f2d9a0;letter-spacing:0}
 html[lang="ar"] .artitle{display:none}
@@ -51,6 +54,10 @@ ul.plain li{margin:5px 0}
 .facts dt{font-weight:600;color:var(--head)}
 .facts dd{margin:0;color:var(--ink)}
 .facts .fee{color:#b3202a;font-weight:700}
+.facts dd.fee{display:inline-block;justify-self:start;font-size:17px;font-weight:800;letter-spacing:.01em;background:#fdecee;border:2px solid #b3202a;border-radius:6px;padding:6px 14px;animation:feeblink 1.2s steps(1,end) infinite}
+.facts dt.fee{font-size:17px;font-weight:800;align-self:center}
+@keyframes feeblink{0%{background:#fdecee;color:#b3202a;box-shadow:none}50%{background:#b3202a;color:#fff;box-shadow:0 0 0 6px rgba(179,32,42,.25)}100%{background:#fdecee;color:#b3202a;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.facts dd.fee{animation:none}}
 .person{display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 4px;margin:18px 0}
 .person .role{font:600 12px 'Source Sans 3',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);min-width:150px}
 .person .name{font-weight:700;color:var(--head);font-size:1.08rem}
