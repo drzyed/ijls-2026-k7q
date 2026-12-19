@@ -26,6 +26,12 @@ header.top{background:linear-gradient(180deg,#4d0911 0%,#8c1522 100%);color:#f3e
 .kicker{font:600 12px 'Source Sans 3',Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f0d9a0;margin:0 0 14px}
 header.top h1{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing:.01em}
 .sub{font-style:italic;color:#f1e4d4;margin:0 0 6px}
+.notice{display:flex;align-items:center;justify-content:center;gap:10px;background:#f6e3b4;color:#4d0911;border-bottom:1px solid #d9b96a;text-align:center;padding:9px 16px;font:600 14.5px/1.45 'Source Sans 3',Arial,sans-serif}
+.notice span.t{display:inline-block;vertical-align:middle}
+.notice .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b3202a;flex:none;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.notice .dot{animation:none}}
+html[lang="ar"] .notice{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:16px}
 .artitle{margin:2px 0 0;font:700 1.35rem 'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;color:#f2d9a0;letter-spacing:0}
 html[lang="ar"] .artitle{display:none}
 .meta{font:400 13.5px 'Source Sans 3',Arial,sans-serif;color:#f0d7d8;margin-top:14px;letter-spacing:.03em}
@@ -99,6 +105,7 @@ html[dir="rtl"] .person .links a{margin-right:0;margin-left:16px}
     <p class="meta" data-fr="ISSN : en cours d'attribution &nbsp;·&nbsp; Anglais, français et arabe" data-ar="ISSN: قيد الإسناد &nbsp;·&nbsp; الإنجليزية والفرنسية والعربية">ISSN: pending &nbsp;·&nbsp; English, French and Arabic</p>
   </div>
 </header>
+<div class="notice" role="status"><span class="dot" aria-hidden="true"></span><span class="t" data-fr="Lancement en cours : formalités administratives et attribution de l'ISSN en attente." data-ar="قيد الإطلاق: في انتظار استكمال الإجراءات الإدارية ومنح رقم ISSN.">Launch in progress: administrative formalities and ISSN assignment pending.</span></div>
 
 <nav class="menu" aria-label="Main">
   <div class="wrap"><ul>
