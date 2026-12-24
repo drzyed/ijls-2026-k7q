@@ -75,6 +75,17 @@ ul.plain li{margin:5px 0}
 .art .t{font-weight:700;color:var(--head)}
 .art .a{font-style:italic;color:var(--muted);font-size:.95rem}
 .art .l{font:400 14px 'Source Sans 3',Arial,sans-serif;margin-top:4px}
+.art .st{display:inline-block;font:600 12px 'Source Sans 3',Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:#7a1420;background:#f6e3b4;border:1px solid #d9b56a;border-radius:4px;padding:2px 9px;margin-bottom:6px}
+.art .af{color:var(--muted);font-size:.9rem}
+.art .pdf{margin-top:8px;font:400 14px 'Source Sans 3',Arial,sans-serif;color:var(--muted)}
+.art .pdf .off{text-decoration:underline;text-decoration-style:dotted;cursor:not-allowed;opacity:.8}
+@keyframes stblink{0%{background:#f6e3b4;color:#7a1420}50%{background:#7a1420;color:#fbe7b0}100%{background:#f6e3b4;color:#7a1420}}
+.art .st{animation:stblink 1.2s steps(1,end) infinite}
+.cfp-note{display:inline-block;font-weight:700;color:#7a1420;background:#f6e3b4;border:2px solid #7a1420;border-radius:6px;padding:8px 14px;margin:0 0 14px;animation:stblink 1.2s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){.art .st,.cfp-note{animation:none}}
+.art .ab{font-size:.95rem;line-height:1.6;margin-top:6px;color:var(--ink,#222)}
+html[dir="rtl"] .art .ab{font-family:'Amiri','Noto Naskh Arabic',serif;line-height:1.9}
+html[dir="rtl"] .art .st,html[dir="rtl"] .art .af{font-family:'Amiri','Noto Naskh Arabic',serif;text-transform:none;letter-spacing:0}
 .cta{display:inline-block;margin-top:8px;padding:9px 20px;background:#8c1522;color:#fff;text-decoration:none;font:600 13px 'Source Sans 3',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .cta:hover{background:#6e0f1a;color:#fff}
 footer{margin-top:60px;border-top:4px double #d6bb82;background:var(--bg2);color:#f3e3e3;text-align:center;padding:26px 16px;font:400 13.5px 'Source Sans 3',Arial,sans-serif}
@@ -91,9 +102,16 @@ html[dir="rtl"] .box{border-left:1px solid var(--rule);border-right:4px solid va
 html[dir="rtl"] .editorial{border-left:0;border-right:3px solid var(--gold)}
 html[dir="rtl"] .person .links a{margin-right:0;margin-left:16px}
 @media(max-width:600px){body{font-size:16px}.person{flex-direction:column;gap:2px}.facts{grid-template-columns:1fr}.facts dt{margin-top:8px}.lang{top:10px;right:10px}header.top{padding-top:64px}}
+.build-modal{display:none;position:fixed;inset:0;background:rgba(40,8,12,.6);z-index:100;align-items:center;justify-content:center;padding:20px}
+.build-box{background:#fffdf8;border:2px solid #7a1420;border-radius:8px;padding:26px 30px;max-width:420px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.build-box p{margin:0 0 18px;font-weight:700;color:#7a1420;font-size:1.1rem;line-height:1.5}
+.build-box button{background:#7a1420;color:#fbe7b0;border:0;border-radius:4px;padding:8px 22px;font:600 14px 'Source Sans 3',Arial,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="build-modal" class="build-modal" onclick="if(event.target===this)closeBuild()" role="dialog" aria-modal="true">
+  <div class="build-box"><p id="build-msg"></p><button id="build-close" type="button" onclick="closeBuild()">Close</button></div>
+</div>
 
 <header class="top">
   <div class="lang" role="group" aria-label="Language">
@@ -201,7 +219,12 @@ html[dir="rtl"] .person .links a{margin-right:0;margin-left:16px}
 
     <h4 style="margin:18px 0 4px;color:var(--head)" data-fr="Articles" data-ar="المقالات">Articles</h4>
     <ul class="art-list" id="articles-1">
-      <li class="empty" data-fr="Les articles acceptés apparaîtront ici au fur et à mesure de leur publication." data-ar="ستظهر هنا المقالات المقبولة تباعاً عند نشرها.">Accepted articles will appear here as they are published.</li>
+      <li class="art">
+        <div><span class="st" data-fr="En évaluation" data-ar="قيد التحكيم">Under peer review</span></div>
+        <div class="t" data-fr="Micro-affirmations et micro-gentillesse au travail : une revue intégrative des définitions, des effets et des limites" data-ar="التأكيدات الدقيقة واللطف الدقيق في العمل: مراجعة تكاملية للتعريفات والآثار والحدود">Microaffirmations and Microkindness at Work: An Integrative Review of Definitions, Effects and Limits</div>
+        <div class="ab" data-fr="Les recherches sur les injustices ordinaires au travail se sont surtout intéressées à ce qui blesse. Les petits gestes qui reconnaissent une personne, appelés micro-affirmations ou parfois micro-gentillesse, restent moins bien cernés. Cette revue intégrative examine comment ils sont définis, quels effets leur sont attribués et avec quelles limites. La recherche, menée dans Google Scholar et Scopus à partir de 2008, a permis de retenir 12 textes, dont 7 conceptuels, 4 qualitatifs et 1 quantitatif. Dix portent sur les micro-affirmations et deux sur la micro-gentillesse. Les définitions divergent sur le rôle de l’intention et sur la place de la gentillesse. Les effets décrits concernent notamment la reconnaissance, l’appartenance et le bien-être, mais les preuves restent fragiles. Ces gestes comportent aussi des risques, en particulier lorsqu’ils sont répartis de façon inégale ou imposés. Ils ne remplacent pas une action sur les injustices ni sur les conditions de travail." data-ar="اهتمت البحوث حول مظاهر الظلم اليومي في العمل بما يؤذي في المقام الأول. أما الإيماءات الصغيرة التي تُشعر الشخص بالاعتراف به، والتي تسمى التأكيدات الدقيقة أو أحياناً اللطف الدقيق، فما زالت أقل وضوحاً. تفحص هذه المراجعة التكاملية كيف تُعرَّف هذه الإيماءات، وما الآثار المنسوبة إليها، وما حدودها. وقد أتاح البحث في غوغل سكولار وسكوبوس منذ سنة 2008 اعتماد 12 نصاً، منها 7 نصوص مفاهيمية و4 نوعية وواحد كمّي. يتناول عشرة منها التأكيدات الدقيقة، ويتناول اثنان اللطف الدقيق. تختلف التعريفات حول دور النية ومكانة اللطف. وتتعلق الآثار الموصوفة خصوصاً بالاعتراف والانتماء والرفاه، لكن الأدلة تظل هشة. وتنطوي هذه الإيماءات أيضاً على مخاطر، لا سيما حين توزَّع بشكل غير متكافئ أو تُفرض. وهي لا تغني عن العمل على معالجة الظلم ولا على تحسين ظروف العمل.">Research on everyday injustice at work has focused mainly on what hurts. Small gestures that recognise a person, called microaffirmations or sometimes microkindness, are less clearly understood. This integrative review examines how they are defined, what effects are attributed to them and what limits they have. A search of Google Scholar and Scopus from 2008 onwards led to the inclusion of 12 texts: 7 conceptual, 4 qualitative and 1 quantitative. Ten address microaffirmations and two address microkindness. Definitions differ on the role of intention and on the place of kindness. The reported effects mainly concern recognition, belonging and well-being, but the evidence remains weak. These gestures also carry risks, especially when they are unevenly distributed or imposed. They do not replace action on injustice or on working conditions.</div>
+        <div class="pdf"><span class="off" aria-disabled="true" title="PDF" >PDF : IJLSARTICLE1</span> <span data-fr="(non disponible)" data-ar="(غير متاح)">(not available)</span></div>
+      </li>
       <!-- MODELE D'ARTICLE A COPIER DANS LA LISTE (voir README) :
       <li class="art">
         <div class="t">Titre de l'article</div>
@@ -250,7 +273,8 @@ html[dir="rtl"] .person .links a{margin-right:0;margin-left:16px}
 <section id="cfp">
   <h2 data-fr="Appel à contributions" data-ar="دعوة لتقديم الأبحاث">Call for Papers</h2>
   <div class="box">
-    <p style="margin-top:0"><strong data-fr="Soumissions ouvertes en continu" data-ar="باب التقديم مفتوح بشكل متواصل">Submissions open continuously</strong></p>
+    <p style="margin-top:0"><span class="cfp-note" data-fr="Activation dès l'obtention des autorisations administratives, prévue pour 2027." data-ar="سيتم التفعيل بعد الحصول على التراخيص الإدارية، وذلك في سنة 2027.">Activation upon obtaining the administrative authorisations, expected in 2027.</span></p>
+    <p><strong data-fr="Soumissions ouvertes en continu" data-ar="باب التقديم مفتوح بشكل متواصل">Submissions open continuously</strong></p>
     <p data-fr="La revue invite à soumettre des articles pour le volume 1, sur tous les thèmes présentés dans la rubrique « Champ et objectifs ». Les travaux empiriques et comparatifs sont particulièrement bienvenus." data-ar="تدعو المجلة إلى تقديم مقالات للمجلد 1، في كل المحاور المذكورة ضمن «الأهداف والمجال». والأعمال الميدانية والمقارنة مرحَّب بها بشكل خاص.">The journal invites submissions for Volume 1, on any of the topics listed under Aim and Scope. Empirical and comparative work is especially welcome.</p>
     <p data-fr="Pas de date limite : les manuscrits sont examinés au fil de l'eau et publiés dès leur acceptation." data-ar="لا يوجد أجل أقصى: تُدرس المخطوطات تباعاً وتُنشر فور قبولها.">No deadline: manuscripts are reviewed on a rolling basis and published as soon as they are accepted.</p>
     <a class="cta" href="mailto:RIET@gmail.com?subject=Submission" data-fr="Soumettre un manuscrit" data-ar="تقديم مخطوط">Submit a manuscript</a>
@@ -275,7 +299,20 @@ html[dir="rtl"] .person .links a{margin-right:0;margin-left:16px}
   var els=document.querySelectorAll('[data-fr]');
   els.forEach(function(e){e.setAttribute('data-en',e.innerHTML);});
   var titles={en:document.title,fr:'Revue Internationale des Études du Travail',ar:'المجلة الدولية لدراسات العمل'};
+  var ARABIC_READY=false; /* mettre true pour réactiver la version arabe */
+  var cur='en';
+  function showBuild(){
+    var m=document.getElementById('build-modal'); if(!m)return;
+    var msg={en:'Arabic version under construction',fr:'Version arabe en construction',ar:'النسخة العربية قيد الإنشاء'};
+    var ok={en:'Close',fr:'Fermer',ar:'إغلاق'};
+    var bm=document.getElementById('build-msg');bm.innerHTML='';var l1=document.createElement('div');l1.textContent=msg[cur];bm.appendChild(l1);var l2=document.createElement('div');l2.setAttribute('dir','rtl');l2.style.marginTop='6px';l2.textContent=msg.ar;bm.appendChild(l2);
+    document.getElementById('build-close').textContent=ok[cur];
+    m.style.display='flex';
+  }
+  window.closeBuild=function(){document.getElementById('build-modal').style.display='none';};
   window.setLang=function(l){
+    if(l==='ar'&&!ARABIC_READY){showBuild();return;}
+    cur=l;
     els.forEach(function(e){e.innerHTML=e.getAttribute('data-'+l)||e.getAttribute('data-en');});
     document.documentElement.lang=l;
     document.documentElement.dir=(l==='ar')?'rtl':'ltr';
@@ -284,7 +321,7 @@ html[dir="rtl"] .person .links a{margin-right:0;margin-left:16px}
     try{localStorage.setItem('ijls-lang',l);}catch(e){}
   };
   var s=null;try{s=localStorage.getItem('ijls-lang');}catch(e){}
-  if(s==='fr'||s==='ar')setLang(s);
+  if(s==='fr'||(s==='ar'&&ARABIC_READY))setLang(s);
 })();
 </script>
 </body>
